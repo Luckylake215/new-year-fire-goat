@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Neucha&display=swap');
+
 body {
   margin: 0;
   overflow: hidden;
@@ -5,4 +7,83 @@ body {
 }
 canvas {
   display: block;
+}
+
+/* Стартовый экран-«карта» поверх сцены */
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 25, 0.45);
+  transition: opacity 0.8s ease;
+}
+#overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card {
+  text-align: center;
+  padding: 48px 64px;
+  border-radius: 24px;
+  background: rgba(15, 25, 50, 0.55);
+  border: 1px solid rgba(255, 215, 100, 0.35);
+  box-shadow: 0 0 60px rgba(255, 200, 80, 0.15),
+              inset 0 0 40px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px);
+  color: #f5f0e6;
+  font-family: 'Neucha', Georgia, serif;
+}
+.kicker {
+  margin: 0 0 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  font-size: 14px;
+}
+h1 {
+  font-family: 'Marck Script', cursive;
+  font-size: 64px;
+  margin: 0;
+  color: #ffd54f;
+  text-shadow: 0 0 30px rgba(255, 200, 80, 0.5);
+}
+.sub {
+  opacity: 0.85;
+  font-size: 20px;
+  margin: 8px 0 12px;
+}
+#countdown {
+  font-size: 22px;
+  color: #9fd8ff;
+  min-height: 28px;
+  margin: 6px 0;
+}
+.footer {
+  opacity: 0.8;
+  margin-bottom: 0;
+}
+
+#start-btn {
+  font-family: 'Neucha', Georgia, serif;
+  font-size: 22px;
+  padding: 14px 42px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ff9d3c, #e2551f);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(226, 85, 31, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#start-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(226, 85, 31, 0.6);
+}
+#start-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
